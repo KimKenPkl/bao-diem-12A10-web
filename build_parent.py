@@ -19,6 +19,7 @@ import glob
 import json
 import os
 import re
+import hashlib
 import secrets
 import shutil
 import sys
@@ -62,6 +63,11 @@ def new_token():
     return "".join(secrets.choice(ALPHA) for _ in range(TOKLEN))
 
 
+def file_id(tok):
+    """Ten file = SHA-256(token). Khong the dao nguoc ra token."""
+    return hashlib.sha256(tok.encode("utf-8")).hexdigest()[:40]
+
+
 def load_data(repo):
     txt = open(os.path.join(repo, "data.js"), encoding="utf-8").read()
     m = re.search(r"const DATA\s*=\s*(\{.*?\});", txt, re.S)
@@ -75,7 +81,7 @@ def build_payload(row, rounds, gk, token, has_photo):
         "sbd": row["sbd"],
         "hoten": row["hoten"],
         "namhoc": "2026-2027",
-        "photo": ("p/img/%s.jpg" % token) if has_photo else None,
+        "photo": ("p/img/%s.jpg" % file_id(token)) if has_photo else None,
         "rounds": [],
         "gk1": None,
         "avg": {},
@@ -258,7 +264,7 @@ def main():
     os.makedirs(idir, exist_ok=True)
 
     # don file cu cua token khong con dung
-    valid = set(tokens.values())
+    valid = {file_id(t) for t in tokens.values()}
     for f in os.listdir(ddir):
         if f.endswith(".json") and f[:-5] not in valid:
             os.remove(os.path.join(ddir, f))
@@ -282,7 +288,7 @@ def main():
         src_photo = os.path.join(repo, "photos", sbd + ".jpg")
         has_photo = os.path.exists(src_photo)
         if has_photo:
-            dst = os.path.join(idir, tok + ".jpg")
+            dst = os.path.join(idir, file_id(tok) + ".jpg")
             shutil.copyfile(src_photo, dst)
 
         payload = build_payload(
@@ -291,14 +297,14 @@ def main():
         )
 
         blob = encrypt(tok, payload)
-        out = os.path.join(ddir, tok + ".json")
+        out = os.path.join(ddir, file_id(tok) + ".json")
         with open(out, "w", encoding="utf-8", newline="\n") as f:
             json.dump(blob, f, ensure_ascii=False, separators=(",", ":"))
         total += os.path.getsize(out)
 
         items.append({
             "sbd": sbd, "hoten": name, "token": tok,
-            "url": SITE + "xem-diem.html?t=" + tok,
+            "url": SITE + "xem-diem.html#" + tok,
         })
 
     json.dump(tokens, open(tok_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)

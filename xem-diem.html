@@ -149,6 +149,16 @@ function b64ToBytes(b64){
   return out;
 }
 
+/* Ten file = SHA-256(token) -> khong lo token trong duong dan file */
+function sha256hex(str){
+  return crypto.subtle.digest("SHA-256", new TextEncoder().encode(str))
+    .then(function(buf){
+      var b = new Uint8Array(buf), h = "";
+      for(var i=0;i<b.length;i++) h += ("0"+b[i].toString(16)).slice(-2);
+      return h.slice(0,40);
+    });
+}
+
 /* ---------- PBKDF2 + AES-GCM giai ma ---------- */
 function decryptBlob(blob, token){
   var enc = new TextEncoder();
@@ -181,12 +191,15 @@ if(!(window.crypto && crypto.subtle)){
   return;
 }
 
-fetch("./p/data/" + TOK + ".json", {cache:"no-store"})
-  .then(function(r){
-    if(!r.ok) throw new Error("http " + r.status);
-    return r.json();
+sha256hex(TOK)
+  .then(function(fid){
+    return fetch("./p/data/" + fid + ".json", {cache:"no-store"})
+      .then(function(r){
+        if(!r.ok) throw new Error("http " + r.status);
+        return r.json();
+      })
+      .then(function(blob){ return decryptBlob(blob, TOK); });
   })
-  .then(function(blob){ return decryptBlob(blob, TOK); })
   .then(render)
   .catch(function(){
     fail("Không mở được phiếu điểm",
