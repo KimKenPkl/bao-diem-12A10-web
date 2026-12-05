@@ -12,3 +12,10 @@ data_test.js
 # Chua TOKEN cua tat ca hoc sinh -> TUYET DOI khong public
 tokens-private.json
 phu-huynh-links.html
+
+# ---- KHONG PUBLIC: dashboard giao vien + du lieu plaintext + anh ten SBD ----
+# Chi giu tren may thay. Public chi co xem-diem.html + p/ (da ma hoa)
+data.js
+index.html
+gk1.html
+photos/
