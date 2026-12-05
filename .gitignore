@@ -7,3 +7,8 @@ nhap-diem.html
 # File tam khi build
 data_test.js
 *.xlsx
+
+# ---- PHIEU DIEM RIENG PHU HUYNH (link rieng tung em) ----
+# Chua TOKEN cua tat ca hoc sinh -> TUYET DOI khong public
+tokens-private.json
+phu-huynh-links.html

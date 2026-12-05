@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Phiếu điểm của em — Lớp 12A10</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --indigo:#4F46E5; --violet:#7C3AED; --ink:#16213A; --mut:#5B6B8C;
+  --line:#E6E8F0; --card:#FFFFFF; --bg:#F6F7FB; --gold:#C9A227;
+  --bad:#DC2626; --r:18px; --shadow:0 10px 30px rgba(22,33,58,.10);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;
+  background:var(--bg); color:var(--ink); line-height:1.5;
+  -webkit-text-size-adjust:100%;
+}
+.wrap{max-width:560px;margin:0 auto;padding:0 14px 40px}
+
+.hero{
+  background:linear-gradient(135deg,#131E3A 0%,#2B2A7A 55%,#6D28D9 100%);
+  color:#fff;padding:22px 0 26px;margin:0 -14px 16px;
+  border-radius:0 0 26px 26px;
+}
+.hero-in{max-width:560px;margin:0 auto;padding:0 18px}
+.school{font-size:11px;font-weight:800;letter-spacing:.10em;color:var(--gold);text-transform:uppercase}
+.school span{color:rgba(255,255,255,.55);letter-spacing:.02em}
+.who{display:flex;align-items:center;gap:14px;margin-top:14px}
+.ava{
+  width:70px;height:70px;border-radius:20px;flex:none;overflow:hidden;position:relative;
+  background:linear-gradient(135deg,#4F46E5,#7C3AED);
+  display:grid;place-items:center;font-weight:800;font-size:22px;color:#fff;
+  box-shadow:0 0 0 3px rgba(255,255,255,.16),0 10px 24px rgba(0,0,0,.28);
+}
+.ava img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.who h1{margin:0;font-size:19px;line-height:1.28;letter-spacing:-.2px;font-weight:800}
+.who .meta{font-size:12px;color:rgba(255,255,255,.72);font-weight:600;margin-top:3px}
+.hero-note{font-size:11.5px;color:rgba(255,255,255,.62);margin-top:14px;line-height:1.55}
+
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.sum .box{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:14px;box-shadow:var(--shadow);text-align:center;
+}
+.sum small{display:block;font-size:11px;font-weight:700;color:var(--mut);margin-bottom:4px}
+.sum b{font-size:25px;font-weight:800;letter-spacing:-.5px;display:block}
+.sum .sub{font-size:10.5px;color:var(--mut);font-weight:600;margin-top:2px}
+.sum .box.hi{background:linear-gradient(135deg,#4F46E5,#7C3AED);border-color:transparent}
+.sum .box.hi small,.sum .box.hi .sub{color:rgba(255,255,255,.78)}
+.sum .box.hi b{color:#fff}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:15px;margin-bottom:14px}
+.card h2{margin:0 0 2px;font-size:14.5px;font-weight:800;letter-spacing:-.2px}
+.card .cap{font-size:11.5px;color:var(--mut);margin-bottom:12px}
+.bars{display:flex;align-items:flex-end;gap:8px;height:96px;padding:0 2px}
+.col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px}
+.col .bar{
+  width:100%;border-radius:7px 7px 3px 3px;min-height:6px;
+  background:linear-gradient(180deg,var(--indigo),var(--violet));
+  transition:height .5s cubic-bezier(.2,.8,.2,1);
+}
+.col .bar.dim{background:var(--line)}
+.col .v{font-size:10px;font-weight:800;color:var(--ink)}
+.col .l{font-size:9.5px;font-weight:700;color:var(--mut)}
+
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tbl th{background:#F2F3F9;color:var(--mut);font-size:10.5px;font-weight:800;padding:9px 4px;text-align:center;text-transform:uppercase;letter-spacing:.03em}
+.tbl td{padding:9px 4px;text-align:center;border-top:1px solid var(--line);font-weight:600}
+.tbl td.lan{font-weight:800;color:var(--indigo)}
+.tbl td.tot{font-weight:800;font-size:13.5px}
+.tbl tr.absent td{color:#A8B0C2}
+.tbl .na{color:#B9C0CF;font-weight:700}
+
+.gk{background:linear-gradient(135deg,#FFFFFF,#F7F5FF);border:1.5px solid #DDD6FE}
+.grid11{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:12px}
+.sj{background:#fff;border:1px solid var(--line);border-radius:11px;padding:8px 4px;text-align:center}
+.sj span{display:block;font-size:10px;font-weight:700;color:var(--mut);margin-bottom:2px}
+.sj b{font-size:15px;font-weight:800}
+.sj.low b{color:var(--bad)}
+.sj.na{opacity:.45}
+.gk-tot{display:flex;gap:9px;margin-top:12px}
+.gk-tot div{flex:1;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.gk-tot small{display:block;font-size:10px;font-weight:700;color:var(--mut);margin-bottom:2px}
+.gk-tot b{font-size:19px;font-weight:800;color:var(--indigo)}
+
+.foot{text-align:center;font-size:11px;color:var(--mut);line-height:1.65;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.err{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:34px 20px;text-align:center;margin-top:40px}
+.err h2{margin:0 0 8px;font-size:17px}
+.err p{margin:0;font-size:13px;color:var(--mut);line-height:1.6}
+.loading{text-align:center;padding:60px 20px;color:var(--mut);font-size:13.5px;font-weight:600}
+.loading .sp{width:26px;height:26px;border:3px solid var(--line);border-top-color:var(--indigo);border-radius:50%;margin:0 auto 14px;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(max-width:360px){
+  .sum b{font-size:22px}
+  .tbl th,.tbl td{padding:8px 2px;font-size:11.5px}
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><div class="loading"><div class="sp"></div>Đang tải phiếu điểm…</div></div>
+<script>
+(function(){
+"use strict";
+
+var ALPHA_OK = /^[abcdefghjkmnpqrstuvwxyz23456789]{20}$/;
+var app = document.getElementById("app");
+var qs  = new URLSearchParams(location.search);
+var TOK = String(qs.get("t") || location.hash.replace(/^#/, "") || "").trim().toLowerCase();
+
+function esc(s){
+  return String(s==null?"":s).replace(/[&<>"]/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];
+  });
+}
+function fnum(v){
+  if(v==null||v==="")return "—";
+  var n=Number(v);
+  if(isNaN(n))return "—";
+  return Math.abs(n-Math.round(n))<1e-9 ? String(Math.round(n)) : String(Math.round(n*100)/100);
+}
+function diem(v){ return v==null ? '<span class="na">—</span>' : fnum(v); }
+function initials(name){
+  var p=String(name||"").trim().split(/\s+/);
+  return p.slice(-2).map(function(w){return w[0]||"";}).join("").toUpperCase();
+}
+
+function fail(title,msg){
+  app.innerHTML = '<div class="err"><h2>'+esc(title)+'</h2><p>'+esc(msg)+'</p></div>';
+}
+
+if(!ALPHA_OK.test(TOK)){
+  fail("Liên kết không hợp lệ",
+       "Vui lòng mở đúng đường dẫn mà giáo viên chủ nhiệm lớp 12A10 đã gửi cho anh/chị.");
+  return;
+}
+
+/* ---------- base64 -> Uint8Array ---------- */
+function b64ToBytes(b64){
+  var bin = atob(b64);
+  var out = new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+/* ---------- PBKDF2 + AES-GCM giai ma ---------- */
+function decryptBlob(blob, token){
+  var enc = new TextEncoder();
+  return crypto.subtle.importKey("raw", enc.encode(token), {name:"PBKDF2"}, false, ["deriveKey"])
+    .then(function(baseKey){
+      return crypto.subtle.deriveKey(
+        {name:"PBKDF2", salt:b64ToBytes(blob.s), iterations:blob.it, hash:"SHA-256"},
+        baseKey,
+        {name:"AES-GCM", length:256},
+        false,
+        ["decrypt"]
+      );
+    })
+    .then(function(key){
+      return crypto.subtle.decrypt(
+        {name:"AES-GCM", iv:b64ToBytes(blob.n)},
+        key,
+        b64ToBytes(blob.d)
+      );
+    })
+    .then(function(buf){
+      return JSON.parse(new TextDecoder().decode(buf));
+    });
+}
+
+if(!(window.crypto && crypto.subtle)){
+  fail("Trình duyệt chưa hỗ trợ",
+       "Anh/chị vui lòng mở liên kết bằng Chrome, Safari, Cốc Cốc hoặc Zalo phiên bản mới. "
+       + "Nếu vẫn không được, hãy liên hệ GVCN lớp 12A10.");
+  return;
+}
+
+fetch("./p/data/" + TOK + ".json", {cache:"no-store"})
+  .then(function(r){
+    if(!r.ok) throw new Error("http " + r.status);
+    return r.json();
+  })
+  .then(function(blob){ return decryptBlob(blob, TOK); })
+  .then(render)
+  .catch(function(){
+    fail("Không mở được phiếu điểm",
+         "Đường dẫn có thể đã hết hiệu lực hoặc bị sao chép thiếu. "
+         + "Vui lòng liên hệ GVCN lớp 12A10 để nhận lại liên kết.");
+  });
+
+/* ---------- hien thi ---------- */
+function render(d){
+  var rounds = d.rounds || [];
+  var gk     = d.gk1 || null;
+  var avg    = d.avg || {};
+  var r2     = rounds.filter(function(x){return x.b00 != null;});
+  var vanNote= rounds.filter(function(x){return x.van != null;})
+                     .map(function(x){return String(x.lan).replace("Lần ","L");});
+  var h = "";
+
+  h += '<div class="hero"><div class="hero-in">';
+  h += '<div class="school">THPT Chi Lăng <span>• Lớp 12A10</span></div>';
+  h += '<div class="who"><div class="ava">' + esc(initials(d.hoten));
+  if(d.photo) h += '<img src="' + esc(d.photo) + '" alt="" onerror="this.remove()">';
+  h += '</div><div><h1>' + esc(d.hoten) + '</h1>';
+  h += '<div class="meta">SBD ' + esc(d.sbd) + ' • Năm học 2026–2027</div>';
+  h += '</div></div>';
+  h += '<div class="hero-note">Phiếu điểm dành riêng cho phụ huynh em ' + esc(d.hoten) + '. '
+     + 'Liên kết này chỉ mở được dữ liệu của một học sinh.</div>';
+  h += '</div></div>';
+
+  h += '<div class="sum">';
+  h += '<div class="box hi"><small>TB khối B</small><b>' + fnum(avg.b00) + '</b>'
+     + '<div class="sub">Toán + Hoá + Sinh</div></div>';
+  h += '<div class="box"><small>Đã kiểm tra</small><b>' + r2.length + '</b>'
+     + '<div class="sub">lần có đủ điểm</div></div>';
+  h += '</div>';
+
+  if(rounds.length){
+    var mx = 1;
+    rounds.forEach(function(x){ if(x.b00 != null && x.b00 > mx) mx = x.b00; });
+    h += '<div class="card"><h2>Diễn biến tổng điểm khối B</h2>';
+    h += '<div class="cap">Mỗi cột là một lần kiểm tra định kì (thang 30)</div>';
+    h += '<div class="bars">';
+    rounds.forEach(function(x){
+      var v  = x.b00;
+      var hh = (v == null) ? 6 : Math.max(8, Math.round(v / mx * 70));
+      h += '<div class="col"><div class="v">' + (v == null ? "—" : fnum(v)) + '</div>';
+      h += '<div class="bar' + (v == null ? " dim" : "") + '" style="height:' + hh + 'px"></div>';
+      h += '<div class="l">' + esc(String(x.lan).replace("Lần ","L")) + '</div></div>';
+    });
+    h += '</div></div>';
+  }
+
+  if(rounds.length){
+    h += '<div class="card"><h2>Điểm kiểm tra định kì</h2>';
+    h += '<div class="cap">Ô “—” là lần đó không kiểm tra môn này</div>';
+    h += '<table class="tbl"><tr><th>Lần</th><th>Toán</th><th>Hoá</th><th>Sinh</th>'
+       + '<th>Văn</th><th>Tổng B</th></tr>';
+    rounds.forEach(function(x){
+      var absent = (x.toan == null && x.hoa == null && x.sinh == null && x.van == null);
+      h += '<tr' + (absent ? ' class="absent"' : '') + '>';
+      h += '<td class="lan">' + esc(String(x.lan).replace("Lần ","L")) + '</td>';
+      h += '<td>' + diem(x.toan) + '</td>';
+      h += '<td>' + diem(x.hoa)  + '</td>';
+      h += '<td>' + diem(x.sinh) + '</td>';
+      h += '<td>' + diem(x.van)  + '</td>';
+      h += '<td class="tot">' + diem(x.b00) + '</td>';
+      h += '</tr>';
+    });
+    h += '</table>';
+    if(vanNote.length){
+      h += '<div class="cap" style="margin:10px 0 0">Môn Văn chỉ kiểm tra ở '
+         + esc(vanNote.join(", ")) + '; các lần còn lại không có tiết kiểm tra Văn.</div>';
+    }
+    h += '</div>';
+  }
+
+  if(gk && (gk.toan != null || gk.hoa != null || gk.sinh != null)){
+    var SJ = [["toan","Toán"],["ly","Lý"],["anh","Anh"],["van","Văn"],["su","Sử"],["dia","Địa"],
+              ["hoa","Hoá"],["sinh","Sinh"],["tin","Tin"],["ktpl","KTPL"],["gdqp","GDQP"]];
+    h += '<div class="card gk"><h2>Bài kiểm tra Giữa kì I</h2>';
+    h += '<div class="cap">Đủ 11 môn theo chương trình</div>';
+    h += '<div class="grid11">';
+    SJ.forEach(function(s){
+      var v   = gk[s[0]];
+      var cls = "sj" + (v == null ? " na" : (v < 5 ? " low" : ""));
+      h += '<div class="' + cls + '"><span>' + esc(s[1]) + '</span><b>' + diem(v) + '</b></div>';
+    });
+    h += '</div>';
+    h += '<div class="gk-tot">';
+    h += '<div><small>Khối B00</small><b>' + fnum(gk.b00) + '</b></div>';
+    h += '<div><small>Tổng 11 môn</small><b>' + fnum(gk.tong) + '</b></div>';
+    h += '<div><small>Số môn thi</small><b>' + fnum(gk.so_mon) + '</b></div>';
+    h += '</div></div>';
+  }
+
+  h += '<div class="foot">';
+  h += 'Phiếu điểm điện tử • Lớp 12A10 — THPT Chi Lăng<br>';
+  h += 'Không xếp hạng, không so sánh giữa học sinh.<br>';
+  h += 'Mọi thắc mắc xin liên hệ giáo viên chủ nhiệm.';
+  h += '</div>';
+
+  app.innerHTML = h;
+}
+})();
+</script>
+</body>
+</html>
