@@ -159,8 +159,8 @@ function fail(title,msg){
     ev.preventDefault();
     var v = normPhone(document.getElementById("pi").value);
     if(!v){ document.getElementById("pi").focus(); return; }
+    if(location.hash.replace(/^#/, "") === v){ location.reload(); return; }
     location.hash = v;
-    location.reload();
   });
 }
 
@@ -332,6 +332,9 @@ function render(d){
 
   app.innerHTML = h;
 }
+
+// Doi ma/SĐT tren thanh dia chi (ke ca bam Back) -> tai lai dung phieu moi
+window.addEventListener("hashchange", function(){ location.reload(); });
 })();
 </script>
 </body>
