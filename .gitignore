@@ -1,6 +1,9 @@
 # LOCAL ONLY - khong public SDT phu huynh
 danhba-private.js
 
+# Mat khau giao vien (dung de giai ma gv/data.json) - KHONG push
+giao-vien-private.txt
+
 # Cong cu nhap diem local (khong dua len GitHub Pages)
 nhap-diem.html
 
@@ -13,9 +16,8 @@ data_test.js
 tokens-private.json
 phu-huynh-links.html
 
-# ---- KHONG PUBLIC: dashboard giao vien + du lieu plaintext + anh ten SBD ----
-# Chi giu tren may thay. Public chi co xem-diem.html + p/ (da ma hoa)
+# ---- KHONG PUBLIC: du lieu plaintext + anh ten SBD + trang GK1 local ----
+# Public: index.html (cong) + app.js + gv/data.json (da ma hoa) + xem-diem.html + p/
 data.js
-index.html
 gk1.html
 photos/
