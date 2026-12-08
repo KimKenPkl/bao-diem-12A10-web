@@ -12,6 +12,8 @@ const RECENT=(function(){
   if(RECENT.length){
     document.getElementById("modeRecent").textContent="Gửi điểm: Lần "+RECENT[0].replace("Lần ","")+" – "+RECENT[RECENT.length-1].replace("Lần ","");
     document.getElementById("modeFull").textContent="Gửi điểm: đủ "+LANS.length+" Lần/tin";
+    const rn=document.getElementById("recentNote");
+    if(rn)rn.textContent="đợt mới nhất: "+RECENT.length+" Lần gần nhất (hiện là Lần "+RECENT[0].replace("Lần ","")+" – "+RECENT[RECENT.length-1].replace("Lần ","")+")";
   }
   const vanLans=LANS.filter(l=>(DATA[l]||[]).some(h=>h.van!=null));
   if(vanLans.length){

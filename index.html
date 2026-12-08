@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Báo điểm 12A10 — THPT Chi Lăng</title>
-<meta name="description" content="Tra điểm KTĐK Lần 1-10 lớp 12A10, gửi phụ huynh theo đợt — mặc định 3 lần gần nhất (không xếp hạng, không nhận xét).">
+<meta name="description" content="Tra điểm KTĐK lớp 12A10, gửi phụ huynh theo đợt — mặc định 3 lần gần nhất (không xếp hạng, không nhận xét).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -175,13 +175,13 @@ pre.msg{white-space:pre-wrap;background:var(--card2);border:1.5px dashed var(--i
     <div class="nav">
       <div class="brand"><div class="logo">CL</div><div><b>THPT Chi Lăng • 12A10</b><small>Báo điểm KTĐK • Gửi phụ huynh qua Zalo</small></div></div>
       <div class="nav-sp"></div>
-      <span class="chip" id="chipLan">Lần 1 → Lần 10 • 33 em</span>
+      <span class="chip" id="chipLan">Lần 1 → Lần 11 • 33 em</span>
       <a class="btn-ghost" id="gk1Link" href="./gk1.html" style="display:none;text-decoration:none">📘 Giữa kì 1</a>
       <button class="btn-ghost" id="rankBtn" aria-pressed="false" title="Ẩn/hiện xếp hạng để chụp hình gửi PH">🏆 Ẩn hạng</button>
       <button class="btn-ghost" id="themeBtn" aria-label="Đổi giao diện sáng/tối">◐ Giao diện</button>
     </div>
     <h1>Báo điểm <span class="gold">12A10</span> — gửi PH theo từng đợt</h1>
-    <p class="sub">Mặc định gửi <b>đợt mới nhất: 3 Lần gần nhất (hiện là Lần 8 – 10)</b> (tự cuộn khi có Lần mới). Vẫn có chế độ <b>đủ tất cả Lần/tin</b> và <b>từng Lần riêng</b>. Mỗi Lần gói gọn <b>1 hàng</b> (Toán – Hoá – Sinh – Văn – Tổng B). <b>Web hiện xếp hạng</b> để thầy theo dõi, nhưng <b>tin nhắn + ảnh gửi PH không có xếp hạng</b>. Bấm copy / tải ảnh là gửi Zalo được ngay.</p>
+    <p class="sub">Mặc định gửi <b id="recentNote">đợt mới nhất: 3 Lần gần nhất (hiện là Lần 9 – 11)</b> (tự cuộn khi có Lần mới). Vẫn có chế độ <b>đủ tất cả Lần/tin</b> và <b>từng Lần riêng</b>. Mỗi Lần gói gọn <b>1 hàng</b> (Toán – Hoá – Sinh – Văn – Tổng B). <b>Web hiện xếp hạng</b> để thầy theo dõi, nhưng <b>tin nhắn + ảnh gửi PH không có xếp hạng</b>. Bấm copy / tải ảnh là gửi Zalo được ngay.</p>
     <div class="stat-row">
       <div class="stat"><small>Sĩ số</small><b id="sSiso">33</b><span>lớp 12A10</span></div>
       <div class="stat"><small id="lblTBB">TB khối B (Lần 10)</small><b id="sTBB">—</b><span>Toán + Hoá + Sinh</span></div>
@@ -258,7 +258,7 @@ pre.msg{white-space:pre-wrap;background:var(--card2);border:1.5px dashed var(--i
     gate.style.display="none";
     document.body.classList.remove("locked");
     var s=document.createElement("script");
-    s.src="./app.js?v=20261208";
+    s.src="./app.js?v=20261208b";
     document.body.appendChild(s);
   }
   function decrypt(pass){
