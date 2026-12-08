@@ -131,6 +131,10 @@ function normPhone(s){
 var PHONE = normPhone(TOK);
 var IS_PHONE = !!PHONE;
 
+// Doi ma/SĐT tren thanh dia chi (ke ca bam Back, hoac nhap SĐT o trang loi)
+// -> tai lai de doc dung phieu moi
+window.addEventListener("hashchange", function(){ location.reload(); });
+
 function esc(s){
   return String(s==null?"":s).replace(/[&<>"]/g, function(c){
     return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];
@@ -332,9 +336,6 @@ function render(d){
 
   app.innerHTML = h;
 }
-
-// Doi ma/SĐT tren thanh dia chi (ke ca bam Back) -> tai lai dung phieu moi
-window.addEventListener("hashchange", function(){ location.reload(); });
 })();
 </script>
 </body>
