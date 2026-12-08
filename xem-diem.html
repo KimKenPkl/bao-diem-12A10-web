@@ -94,6 +94,13 @@ body{
 .err{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:34px 20px;text-align:center;margin-top:40px}
 .err h2{margin:0 0 8px;font-size:17px}
 .err p{margin:0;font-size:13px;color:var(--mut);line-height:1.6}
+.err .pform{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.err .pform input{flex:1;min-width:170px;padding:11px 13px;border:1.5px solid var(--line);
+border-radius:11px;font-family:inherit;font-size:14px;text-align:center;letter-spacing:.05em}
+.err .pform button{padding:11px 16px;border:0;border-radius:11px;cursor:pointer;
+background:linear-gradient(135deg,#4F46E5,#7C3AED);color:#fff;font-weight:800;
+font-family:inherit;font-size:13.5px}
+.err .pnote{font-size:11.5px;color:var(--mut);margin-top:10px!important}
 .loading{text-align:center;padding:60px 20px;color:var(--mut);font-size:13.5px;font-weight:600}
 .loading .sp{width:26px;height:26px;border:3px solid var(--line);border-top-color:var(--indigo);border-radius:50%;margin:0 auto 14px;animation:sp .8s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
@@ -112,7 +119,17 @@ body{
 var ALPHA_OK = /^[abcdefghjkmnpqrstuvwxyz23456789]{20}$/;
 var app = document.getElementById("app");
 var qs  = new URLSearchParams(location.search);
-var TOK = String(qs.get("t") || location.hash.replace(/^#/, "") || "").trim().toLowerCase();
+var RAW = String(qs.get("t") || location.hash.replace(/^#/, "") || "").trim();
+var TOK = RAW.toLowerCase();
+
+function normPhone(s){
+  var d = String(s||"").replace(/\D/g,"");
+  if(d.indexOf("84")===0 && d.length>=11) d = "0" + d.slice(2);
+  else if(d.length===9) d = "0" + d;
+  return /^0\d{9}$/.test(d) ? d : "";
+}
+var PHONE = normPhone(TOK);
+var IS_PHONE = !!PHONE;
 
 function esc(s){
   return String(s==null?"":s).replace(/[&<>"]/g, function(c){
@@ -132,12 +149,24 @@ function initials(name){
 }
 
 function fail(title,msg){
-  app.innerHTML = '<div class="err"><h2>'+esc(title)+'</h2><p>'+esc(msg)+'</p></div>';
+  app.innerHTML = '<div class="err"><h2>'+esc(title)+'</h2><p>'+esc(msg)+'</p>'
+    + '<form id="pf" class="pform">'
+    + '<input id="pi" type="tel" inputmode="numeric" autocomplete="tel" placeholder="SĐT ba/mẹ (10 số)">'
+    + '<button type="submit">Xem phiếu</button></form>'
+    + '<p class="pnote">Hoặc mở đúng liên kết giáo viên đã gửi.</p></div>';
+  var f = document.getElementById("pf");
+  if(f) f.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var v = normPhone(document.getElementById("pi").value);
+    if(!v){ document.getElementById("pi").focus(); return; }
+    location.hash = v;
+    location.reload();
+  });
 }
 
-if(!ALPHA_OK.test(TOK)){
+if(!IS_PHONE && !ALPHA_OK.test(TOK)){
   fail("Liên kết không hợp lệ",
-       "Vui lòng mở đúng đường dẫn mà giáo viên chủ nhiệm lớp 12A10 đã gửi cho anh/chị.");
+       "Anh/chị có thể nhập số điện thoại ba/mẹ bên dưới, hoặc mở đúng đường dẫn mà giáo viên chủ nhiệm lớp 12A10 đã gửi.");
   return;
 }
 
@@ -191,20 +220,21 @@ if(!(window.crypto && crypto.subtle)){
   return;
 }
 
-sha256hex(TOK)
+sha256hex(IS_PHONE ? "sdt:" + PHONE : TOK)
   .then(function(fid){
     return fetch("./p/data/" + fid + ".json", {cache:"no-store"})
       .then(function(r){
         if(!r.ok) throw new Error("http " + r.status);
         return r.json();
       })
-      .then(function(blob){ return decryptBlob(blob, TOK); });
+      .then(function(blob){ return decryptBlob(blob, IS_PHONE ? PHONE : TOK); });
   })
   .then(render)
   .catch(function(){
     fail("Không mở được phiếu điểm",
-         "Đường dẫn có thể đã hết hiệu lực hoặc bị sao chép thiếu. "
-         + "Vui lòng liên hệ GVCN lớp 12A10 để nhận lại liên kết.");
+         IS_PHONE
+           ? "Số điện thoại này chưa có trong danh sách của lớp hoặc chưa đăng ký với GVCN. Anh/chị kiểm tra lại số và thử lại."
+           : "Đường dẫn có thể đã hết hiệu lực hoặc bị sao chép thiếu. Vui lòng liên hệ GVCN lớp 12A10 để nhận lại liên kết.");
   });
 
 /* ---------- hien thi ---------- */

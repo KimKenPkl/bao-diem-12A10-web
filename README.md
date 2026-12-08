@@ -14,9 +14,20 @@ Mật khẩu lưu trên máy ở `giao-vien-private.txt` (không nằm trong rep
 
 ### 2. Phụ huynh — phiếu điểm của con
 
-Mỗi em một link riêng: `xem-diem.html#<token 20 ký tự>`.
-Trang tải `p/data/<SHA-256(token)>.json`, suy khóa từ token rồi giải mã AES-256-GCM.
-Không có token thì không đọc được gì, kể cả khi tải toàn bộ repo về.
+Có 2 cách mở, cùng một dữ liệu:
+
+1. **Số điện thoại ba/mẹ** (cách chính): vào trang chủ, nhập SĐT đã đăng ký với GVCN.
+   Trang tải `p/data/<SHA-256("sdt:"+SĐT)>.json`, khóa = chính SĐT đó.
+   Mỗi SĐT chỉ mở đúng phiếu của con mình (SĐT trùng nhau thì giữ em đầu tiên).
+2. **Link riêng** (cách cũ, vẫn dùng được): `xem-diem.html#<token 20 ký tự>`.
+   Trang tải `p/data/<SHA-256(token)>.json`, khóa = token.
+
+Cả hai đều mã hóa AES-256-GCM, tên file là hash nên đường dẫn không lộ SĐT hay SBD.
+Không có SĐT/token thì không đọc được gì, kể cả khi tải toàn bộ repo về.
+
+> Lưu ý: SĐT Việt Nam chỉ ~10 chữ số nên dễ đoán hơn token 20 ký tự. Ai đã biết
+> đúng SĐT của phụ huynh thì mở được phiếu của em đó. Chấp nhận đánh đổi này để
+> phụ huynh không phải giữ link.
 
 ## Cập nhật dữ liệu
 

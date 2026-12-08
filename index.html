@@ -163,8 +163,8 @@ pre.msg{white-space:pre-wrap;background:var(--card2);border:1.5px dashed var(--i
     <div id="gateErr" class="gate-err" role="alert"></div>
     <div class="gate-sep"><span>hoặc</span></div>
     <form onsubmit="return openParent()">
-      <p class="gate-ph">Phụ huynh: dán link hoặc mã được gửi để xem điểm của con.</p>
-      <input id="phLink" placeholder="Link hoặc mã 20 ký tự" aria-label="Link hoặc mã phụ huynh">
+      <p class="gate-ph">Phụ huynh: nhập số điện thoại ba/mẹ, hoặc dán link/mã được gửi để xem điểm của con.</p>
+      <input id="phLink" placeholder="SĐT ba/mẹ (10 số) hoặc link/mã" aria-label="Số điện thoại, link hoặc mã phụ huynh">
       <button type="submit" class="ghost">Xem điểm của con</button>
       <div id="phErr" class="gate-err" role="alert"></div>
     </form>
@@ -219,7 +219,7 @@ pre.msg{white-space:pre-wrap;background:var(--card2);border:1.5px dashed var(--i
 
   <div class="sec-head"><h2>Danh sách học sinh</h2><span class="count" id="dem">33 em</span></div>
   <div class="grid" id="grid"></div>
-  <div class="footer">Web tĩnh public qua GitHub Pages • Không xếp hạng, không nhận xét • SĐT chỉ hiện ở <b>bản local</b> (bản public ẩn để bảo mật) • Nguồn điểm: file KTĐK hằng tuần Lần 1–10 + file thống kê • SĐT: Lý lịch trích ngang 12A10</div>
+  <div class="footer">Web tĩnh public qua GitHub Pages • Không xếp hạng, không nhận xét • SĐT chỉ hiện ở <b>bản local</b> (bản public ẩn để bảo mật) • Nguồn điểm: file KTĐK hằng tuần + file thống kê • SĐT: Lý lịch trích ngang 12A10</div>
 </div>
 
 <div class="modal" id="modal" onclick="if(event.target===this)this.classList.remove('open')" role="dialog" aria-modal="true">
@@ -304,10 +304,18 @@ pre.msg{white-space:pre-wrap;background:var(--card2);border:1.5px dashed var(--i
   };
   window.openParent=function(){
     var raw=(document.getElementById("phLink").value||"").trim();
-    var tok=raw.indexOf("#")>=0?raw.split("#").pop():raw;
-    tok=tok.replace(/^.*xem-diem\.html/i,"").replace(/[^a-z2-9]/gi,"").toLowerCase();
+    var errEl=document.getElementById("phErr");
+    if(!raw){errEl.textContent="Nhập số điện thoại ba/mẹ hoặc dán link được gửi.";return false;}
+    var frag=raw.indexOf("#")>=0?raw.split("#").pop():raw;
+    if(!/xem-diem|https?:\/\//i.test(frag)){
+      var d=frag.replace(/\D/g,"");
+      if(d.indexOf("84")===0&&d.length>=11) d="0"+d.slice(2);
+      else if(d.length===9) d="0"+d;
+      if(/^0\d{9}$/.test(d)){ location.href="./xem-diem.html#"+d; return false; }
+    }
+    var tok=frag.replace(/^.*xem-diem\.html/i,"").replace(/[^a-z0-9]/gi,"").toLowerCase();
     if(tok.length!==20){
-      document.getElementById("phErr").textContent="Link hoặc mã không hợp lệ (mã có 20 ký tự).";
+      errEl.textContent="Chưa đúng: nhập SĐT ba/mẹ (10 số), hoặc dán link/mã 20 ký tự được gửi.";
       return false;
     }
     location.href="./xem-diem.html#"+tok;

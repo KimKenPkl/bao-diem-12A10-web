@@ -23,6 +23,7 @@ import hashlib
 import secrets
 import shutil
 import sys
+import unicodedata
 
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
@@ -66,6 +67,45 @@ def new_token():
 def file_id(tok):
     """Ten file = SHA-256(token). Khong the dao nguoc ra token."""
     return hashlib.sha256(tok.encode("utf-8")).hexdigest()[:40]
+
+
+# --- Mo phieu bang so dien thoai ba/me ---
+PHONE_DOMAIN = "sdt:"
+
+
+def norm_phone(raw):
+    """Chuan hoa SĐT VN ve dang 0xxxxxxxxx (10 so)."""
+    d = re.sub(r"\D", "", str(raw or ""))
+    if d.startswith("84") and len(d) >= 11:
+        d = "0" + d[2:]
+    elif len(d) == 9:
+        d = "0" + d
+    return d if re.fullmatch(r"0\d{9}", d) else ""
+
+
+def phone_file_id(phone):
+    """Ten file rieng cho SĐT, khong lo so trong duong dan."""
+    return hashlib.sha256((PHONE_DOMAIN + phone).encode("utf-8")).hexdigest()[:40]
+
+
+def plain_name(s):
+    s = unicodedata.normalize("NFD", s)
+    s = "".join(c for c in s if unicodedata.category(c) != "Mn")
+    s = s.replace("đ", "d").replace("Đ", "D")
+    return re.sub(r"\s+", " ", s).strip().lower()
+
+
+def load_phones(repo):
+    p = os.path.join(repo, "danhba-private.js")
+    if not os.path.exists(p):
+        print("CANH BAO: khong thay danhba-private.js -> khong tao duoc phieu theo SĐT")
+        return {}
+    txt = open(p, encoding="utf-8").read()
+    m = re.search(r"const\s+PHONES\s*=\s*(\{.*\});", txt, re.S)
+    if not m:
+        print("CANH BAO: khong doc duoc PHONES trong danhba-private.js")
+        return {}
+    return json.loads(m.group(1))
 
 
 def load_data(repo):
@@ -142,6 +182,7 @@ border-radius:999px;padding:2px 9px}
 .row .tk{font-size:10.5px;color:#94A3B8;font-family:ui-monospace,Consolas,monospace;margin-left:auto}
 .row .lk{font-size:11.5px;word-break:break-all;color:var(--indigo);font-weight:600;
 background:#F7F8FC;border:1px solid var(--line);border-radius:9px;padding:8px 10px}
+.row .ph{font-size:11.5px;color:#475569;font-weight:700;margin-top:6px;letter-spacing:.02em}
 .row .bt{display:flex;gap:7px;margin-top:8px}
 .row .bt button{flex:1;padding:8px;border:1.5px solid var(--line);background:#fff;
 border-radius:9px;cursor:pointer;font-family:inherit;font-weight:800;font-size:12px;color:var(--ink)}
@@ -174,20 +215,23 @@ def write_links(repo, items):
     rows = []
     for it in items:
         url = it["url"]
+        site = SITE.rstrip("/")
         zalo = (
             "Kính gửi anh/chị phụ huynh em {ten} (lớp 12A10),\n"
-            "Tôi gửi anh/chị phiếu điểm điện tử của em. Anh/chị mở liên kết dưới đây "
-            "để xem điểm các lần kiểm tra định kì và bài kiểm tra Giữa kì I:\n"
-            "{url}\n"
-            "Liên kết này chỉ mở được điểm của em {ten}, không xem được của học sinh khác.\n"
+            "Tôi gửi anh/chị phiếu điểm điện tử của em. Anh/chị mở bằng một trong hai cách:\n"
+            "1) Bấm liên kết: {url}\n"
+            "2) Vào {site} rồi nhập số điện thoại của anh/chị (số đã đăng ký với GVCN).\n"
+            "Phiếu chỉ mở được điểm của em {ten}, không xem được của học sinh khác.\n"
             "Trân trọng!\nGVCN lớp 12A10"
-        ).format(ten=it["hoten"], url=url)
+        ).format(ten=it["hoten"], url=url, site=site)
         zalo_js = json.dumps(zalo, ensure_ascii=False)
+        phones = " • ".join(it.get("phones") or []) or "chưa có"
         rows.append(
             '<div class="row" data-k="%s">'
             '<div class="hd"><span class="nm">%s</span><span class="sb">SBD %s</span>'
             '<span class="tk">%s</span></div>'
             '<div class="lk">%s</div>'
+            '<div class="ph">SĐT mở phiếu: %s</div>'
             '<div class="bt">'
             '<button onclick="cp(%s,this)">Copy link</button>'
             '<button onclick="cp(%s,this)">Copy tin Zalo</button>'
@@ -195,7 +239,7 @@ def write_links(repo, items):
             % (
                 (it["hoten"] + " " + it["sbd"]).lower(),
                 it["hoten"], it["sbd"], it["token"],
-                url,
+                url, phones,
                 json.dumps(url, ensure_ascii=False),
                 zalo_js,
             )
@@ -209,7 +253,7 @@ def write_links(repo, items):
 <style>%s</style></head>
 <body><div class="w">
 <h1>Link phiếu điểm riêng từng phụ huynh</h1>
-<div class="sub">Lớp 12A10 — %d học sinh. Mỗi link chỉ mở được điểm của đúng một em.</div>
+<div class="sub">Lớp 12A10 — %d học sinh. Phụ huynh mở bằng link riêng, hoặc vào trang chủ nhập SĐT ba/mẹ đã đăng ký.</div>
 <div class="warn">⚠️ TRANG NÀY CHỨA TOÀN BỘ TOKEN — chỉ để trên máy thầy, KHÔNG đẩy lên GitHub.
 File đã nằm trong .gitignore.</div>
 <div class="tools">
@@ -243,6 +287,31 @@ def main():
     base = data[lans[-1]]
     roster = {r["sbd"]: r["hoten"] for r in base if r.get("sbd")}
 
+    # SĐT ba/me -> moi so mo duoc phieu cua dung em do
+    phones_by_name = load_phones(repo)
+    phones_by_sbd = {}
+    for sbd, name in roster.items():
+        rec = phones_by_name.get(plain_name(name), {}) or {}
+        lst = []
+        for k in ("cha", "me"):
+            p = norm_phone(rec.get(k))
+            if p and p not in lst:
+                lst.append(p)
+        phones_by_sbd[sbd] = lst
+
+    owner = {}
+    for sbd in sorted(phones_by_sbd):
+        for p in phones_by_sbd[sbd]:
+            if p in owner and owner[p] != sbd:
+                print("  ! SĐT %s trung: giu %s, bo o %s" % (p, owner[p], sbd))
+            else:
+                owner[p] = sbd
+    for sbd in phones_by_sbd:
+        phones_by_sbd[sbd] = [p for p in phones_by_sbd[sbd] if owner[p] == sbd]
+    missing = [sbd for sbd in sorted(roster) if not phones_by_sbd[sbd]]
+    if missing:
+        print("  ! %d em chua co SĐT: %s" % (len(missing), ", ".join(missing)))
+
     # tokens
     tok_path = os.path.join(repo, "tokens-private.json")
     tokens = {}
@@ -263,8 +332,9 @@ def main():
     os.makedirs(ddir, exist_ok=True)
     os.makedirs(idir, exist_ok=True)
 
-    # don file cu cua token khong con dung
+    # don file cu cua token/SĐT khong con dung
     valid = {file_id(t) for t in tokens.values()}
+    valid |= {phone_file_id(p) for p in owner}
     for f in os.listdir(ddir):
         if f.endswith(".json") and f[:-5] not in valid:
             os.remove(os.path.join(ddir, f))
@@ -302,8 +372,17 @@ def main():
             json.dump(blob, f, ensure_ascii=False, separators=(",", ":"))
         total += os.path.getsize(out)
 
+        # them ban mo bang SĐT (moi so mot file, khoa = chinh so do)
+        for p in phones_by_sbd.get(sbd, []):
+            pblob = encrypt(p, payload)
+            pout = os.path.join(ddir, phone_file_id(p) + ".json")
+            with open(pout, "w", encoding="utf-8", newline="\n") as f:
+                json.dump(pblob, f, ensure_ascii=False, separators=(",", ":"))
+            total += os.path.getsize(pout)
+
         items.append({
             "sbd": sbd, "hoten": name, "token": tok,
+            "phones": phones_by_sbd.get(sbd, []),
             "url": SITE + "xem-diem.html#" + tok,
         })
 
@@ -315,6 +394,7 @@ def main():
     print("OK: %d hoc sinh" % len(items))
     print("  p/data/*.json : %d file, %d KB" % (len(os.listdir(ddir)), total // 1024))
     print("  p/img/*.jpg   : %d anh" % n_photo)
+    print("  mo bang SĐT   : %d so (moi so 1 phieu rieng)" % len(owner))
     print("  token         : %s" % tok_path)
     print("  link page     : %s" % links)
     print()
