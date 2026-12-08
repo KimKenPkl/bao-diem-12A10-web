@@ -178,8 +178,9 @@ function downloadCard(sbd){
   try{
   const em=bySBD[sbd], gvcn=(document.getElementById("gvcn").value||"").trim();
   const lans=modeLans();
-  const W=1080, rowH=86, topH=300, footH=170;
-  const H=topH+lans.length*rowH+footH;
+  const W=1080, rowH=86, topH=370;
+  const tableBottom=topH+rowH*(lans.length+1), footY=tableBottom+20;
+  const H=footY+75+45;
   const cv=document.createElement("canvas");cv.width=W;cv.height=H;
   const x=cv.getContext("2d");
   x.fillStyle="#FFFFFF";x.fillRect(0,0,W,H);
@@ -197,15 +198,14 @@ function downloadCard(sbd){
   x.font="500 30px 'Be Vietnam Pro', Arial";x.fillStyle="#5B6B8C";
   x.fillText("SBD "+em.sbd,60,318);
   // table
-  const cols=[["Lần",150],["Toán",130],["Hoá",130],["Sinh",130],["Văn",130],["Tổng B",230]];
-  let tx=60;const ty=topH;const tw=W-120;
+  const ty=topH, tw=W-120;
   x.font="800 28px 'Be Vietnam Pro', Arial";
   // header
   x.fillStyle="#1B2A4A";
   roundRect(x,60,ty,tw,rowH,18);x.fill();
   x.fillStyle="#fff";let cx=60;
   const headers=["Lần","Toán","Hoá","Sinh","Văn","Tổng B"];
-  const widths=[150,130,130,130,130,230];
+  const widths=[160,140,140,140,140,240];
   headers.forEach((h,i)=>{x.textAlign="center";x.fillText(h,cx+widths[i]/2,ty+55);cx+=widths[i];});
   lans.forEach((lan,i)=>{
     const h=em.recs[lan]||{};const ry=ty+rowH*(i+1);
@@ -215,7 +215,7 @@ function downloadCard(sbd){
     let c2=60;
     vals.forEach((v,j)=>{x.fillStyle=j===5?"#1B2A4A":"#16213A";x.font=(j===0||j===5)?"800 30px 'Be Vietnam Pro', Arial":"500 30px 'Be Vietnam Pro', Arial";x.textAlign="center";x.fillText(String(v),c2+widths[j]/2,ry+58);c2+=widths[j];});
   });
-  const fy=topH+lans.length*rowH+30;
+  const fy=footY;
   x.textAlign="left";x.fillStyle="#5B6B8C";x.font="500 28px 'Be Vietnam Pro', Arial";
   x.fillText("Kính mong phụ huynh nhắc nhở, động viên em ôn tập.",60,fy+30);
   x.fillStyle="#16213A";x.font="700 30px 'Be Vietnam Pro', Arial";
