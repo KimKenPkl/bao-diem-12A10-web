@@ -30,7 +30,7 @@ body{font-family:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',Arial,sans-
 .hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;pointer-events:none}
 .hero::before{width:480px;height:480px;left:-140px;top:-160px;background:radial-gradient(circle,#6366F1,transparent 65%)}
 .hero::after{width:520px;height:520px;right:-160px;bottom:-220px;background:radial-gradient(circle,#EC4899,transparent 65%)}
-.hero-inner{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:26px 18px 90px}
+.hero-inner{position:relative;z-index:1;max-width:1700px;margin:0 auto;padding:26px 18px 90px}
 .nav{display:flex;align-items:center;gap:12px}
 .brand{display:flex;align-items:center;gap:12px}
 .logo{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:18px;color:#1B2A4A;background:linear-gradient(135deg,#FDE68A,#C9A227);box-shadow:0 6px 18px rgba(0,0,0,.25)}
@@ -48,7 +48,7 @@ body{font-family:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',Arial,sans-
 .stat b{display:block;font-size:clamp(20px,3vw,28px);letter-spacing:-.5px}
 .stat span{font-size:12px;opacity:.75}
 /* ---------- LAYOUT ---------- */
-.wrap{max-width:1080px;margin:-56px auto 0;padding:0 18px 70px;position:relative;z-index:2}
+.wrap{max-width:1700px;margin:-56px auto 0;padding:0 18px 70px;position:relative;z-index:2}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px}
 .toolbar{position:sticky;top:12px;z-index:40}
 .toolbar-grid{display:grid;grid-template-columns:1.4fr 1fr auto;gap:10px;align-items:center}
@@ -76,7 +76,7 @@ body{font-family:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',Arial,sans-
 .btn-soft{background:var(--card2);color:var(--txt);border:1.5px solid var(--line)}
 .btn-soft:hover{border-color:var(--indigo)}
 .btn-green{background:linear-gradient(135deg,#16A34A,#059669);color:#fff;box-shadow:0 8px 20px rgba(22,163,74,.3)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(315px,1fr));gap:14px;margin-top:12px}
 .hs{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:10px;opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s,box-shadow .25s}
 .hs.show{opacity:1;transform:none}
 .hs:hover{box-shadow:var(--shadow)}
@@ -101,8 +101,8 @@ body.locked{overflow:hidden}
 .bar i{position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:800;font-style:normal;color:var(--mut)}
 .bar.dim{background:var(--line)}
 .mini{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.mini th{background:var(--card2);color:var(--mut);font-size:11px;padding:7px 6px;text-align:center}
-.mini td{padding:7px 6px;text-align:center;border-top:1px solid var(--line)}
+.mini th{background:var(--card2);color:var(--mut);font-size:11px;padding:7px 5px;text-align:center}
+.mini td{padding:7px 5px;text-align:center;border-top:1px solid var(--line)}
 .mini td b{font-size:13px}
 .tag{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:3px 10px;background:#FEF3C7;color:#92400E;border:1px solid #FCD34D}
 [data-theme="dark"] .tag{background:rgba(201,162,39,.15);color:#FDE68A;border-color:rgba(201,162,39,.4)}
