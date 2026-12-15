@@ -7,11 +7,17 @@ let LAN=LANS.length?LANS[LANS.length-1]:"";
 const RECENT=(function(){
   return LANS.slice(-3);
 })();
+/* Đợt gửi theo khoảng Lần 8 – 12 (chỉ gồm các Lần đã có trong dữ liệu) */
+const RANGE812=(function(){
+  return LANS.filter(function(l){var n=parseInt(l.replace("Lần ",""),10);return n>=8&&n<=12;});
+})();
 /* Nhan dot moi + cac lan co Van: tu cap nhat khi them Lan, khong hard-code */
 (function(){
   if(RECENT.length){
     document.getElementById("modeRecent").textContent="Gửi điểm: Lần "+RECENT[0].replace("Lần ","")+" – "+RECENT[RECENT.length-1].replace("Lần ","");
     document.getElementById("modeFull").textContent="Gửi điểm: đủ "+LANS.length+" Lần/tin";
+    var mr812=document.getElementById("modeRange812");
+    if(mr812&&RANGE812.length)mr812.textContent="Gửi điểm: Lần "+RANGE812[0].replace("Lần ","")+" – "+RANGE812[RANGE812.length-1].replace("Lần ","");
     const rn=document.getElementById("recentNote");
     if(rn)rn.textContent="đợt mới nhất: "+RECENT.length+" Lần gần nhất (hiện là Lần "+RECENT[0].replace("Lần ","")+" – "+RECENT[RECENT.length-1].replace("Lần ","")+")";
   }
@@ -37,11 +43,13 @@ function loadTheme(){try{return localStorage.getItem("theme_12a10")||"light";}ca
 function modeLans(){
   if(SEND_MODE==="single")return [LAN];
   if(SEND_MODE==="recent")return RECENT;
+  if(SEND_MODE==="range812")return RANGE812.length?RANGE812:RECENT;
   return LANS;
 }
 function modeLabel(){
   if(SEND_MODE==="single")return LAN;
   if(SEND_MODE==="recent")return (RECENT[0]+"–"+RECENT[RECENT.length-1]).replace(/Lần /g,"L");
+  if(SEND_MODE==="range812"&&RANGE812.length)return (RANGE812[0]+"–"+RANGE812[RANGE812.length-1]).replace(/Lần /g,"L");
   return "đủ "+LANS.length+" Lần";
 }
 function buildMsg(sbd,lans,heading){
@@ -60,12 +68,13 @@ function buildMsg(sbd,lans,heading){
 }
 function makeFullMsg(sbd){return buildMsg(sbd,LANS,"Kết quả KTĐK của em:");}
 function makeRecentMsg(sbd){return buildMsg(sbd,RECENT,"Kết quả KTĐK các lần gần nhất của em:");}
+function makeRangeMsg(sbd){var r=RANGE812.length?RANGE812:RECENT;return buildMsg(sbd,r,"Kết quả KTĐK "+r[0]+" – "+r[r.length-1]+" của em:");}
 function makeSingleMsg(sbd,lan){return buildMsg(sbd,[lan],"Kết quả KTĐK "+lan.toUpperCase()+" của em:");}
-function msgFor(sbd){return SEND_MODE==="recent"?makeRecentMsg(sbd):(SEND_MODE==="single"?makeSingleMsg(sbd,LAN):makeFullMsg(sbd));}
+function msgFor(sbd){return SEND_MODE==="recent"?makeRecentMsg(sbd):(SEND_MODE==="range812"?makeRangeMsg(sbd):(SEND_MODE==="single"?makeSingleMsg(sbd,LAN):makeFullMsg(sbd)));}
 function msgTitle(sbd){return bySBD[sbd].hoten+" — "+modeLabel();}
 function setMode(m){
   SEND_MODE=m;
-  ["recent","full","single"].forEach(k=>document.getElementById("mode"+k.charAt(0).toUpperCase()+k.slice(1)).classList.toggle("sel",m===k));
+  ["recent","range812","full","single"].forEach(k=>{var el=document.getElementById("mode"+k.charAt(0).toUpperCase()+k.slice(1));if(el)el.classList.toggle("sel",m===k);});
   render();
 }
 /* ----- SĐT PH (bao mat: chi hien khi co file local danhba-private.js) ----- */
@@ -171,7 +180,7 @@ function escapeHtml(s){return String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","
 function fileName(sbd){
   const em=bySBD[sbd];
   const koDau=String(em.hoten||"HS").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").replace(/[^A-Za-z0-9]+/g,"");
-  return SEND_MODE==="single"?`PhieuDiem_12A10_${LAN.replace("Lần ","L")}_${koDau}_${em.sbd}.png`:(SEND_MODE==="recent"?`PhieuDiem_12A10_L${RECENT[0].replace("Lần ","")}-L${RECENT[RECENT.length-1].replace("Lần ","")}_${koDau}_${em.sbd}.png`:`PhieuDiem_12A10_L1-L${LANS.length}_${koDau}_${em.sbd}.png`);
+  return SEND_MODE==="single"?`PhieuDiem_12A10_${LAN.replace("Lần ","L")}_${koDau}_${em.sbd}.png`:(SEND_MODE==="range812"&&RANGE812.length?`PhieuDiem_12A10_L${RANGE812[0].replace("Lần ","")}-L${RANGE812[RANGE812.length-1].replace("Lần ","")}_${koDau}_${em.sbd}.png`:(SEND_MODE==="recent"?`PhieuDiem_12A10_L${RECENT[0].replace("Lần ","")}-L${RECENT[RECENT.length-1].replace("Lần ","")}_${koDau}_${em.sbd}.png`:`PhieuDiem_12A10_L1-L${LANS.length}_${koDau}_${em.sbd}.png`));
 }
 /* Xuat anh phieu diem (KHONG XH - giong tin nhan gui PH), tu dat ten file */
 function downloadCard(sbd){
