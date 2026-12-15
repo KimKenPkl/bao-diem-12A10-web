@@ -181,7 +181,7 @@ pre.msg{white-space:pre-wrap;background:var(--card2);border:1.5px dashed var(--i
       <button class="btn-ghost" id="themeBtn" aria-label="Đổi giao diện sáng/tối">◐ Giao diện</button>
     </div>
     <h1>Báo điểm <span class="gold">12A10</span> — gửi PH theo từng đợt</h1>
-    <p class="sub">Mặc định gửi <b id="recentNote">đợt mới nhất: 3 Lần gần nhất (hiện là Lần 10 – 12)</b> (tự cuộn khi có Lần mới). Vẫn có chế độ <b>gửi đợt Lần 8 – 12</b>, <b>đủ tất cả Lần/tin</b> và <b>từng Lần riêng</b>. Mỗi Lần gói gọn <b>1 hàng</b> (Toán – Hoá – Sinh – Văn – Tổng B). <b>Web hiện xếp hạng</b> để thầy theo dõi, nhưng <b>tin nhắn + ảnh gửi PH không có xếp hạng</b>. Bấm copy / tải ảnh là gửi Zalo được ngay.</p>
+    <p class="sub">Mặc định gửi <b id="recentNote">Lần 8 – 12 (5 lần)</b> (đợt này gửi đủ từ Lần 8 đến Lần 12). Vẫn có chế độ <b>3 Lần gần nhất</b>, <b>đủ tất cả Lần/tin</b> và <b>từng Lần riêng</b>. Mỗi Lần gói gọn <b>1 hàng</b> (Toán – Hoá – Sinh – Văn – Tổng B). <b>Web hiện xếp hạng</b> để thầy theo dõi, nhưng <b>tin nhắn + ảnh gửi PH không có xếp hạng</b>. Bấm copy / tải ảnh là gửi Zalo được ngay.</p>
     <div class="stat-row">
       <div class="stat"><small>Sĩ số</small><b id="sSiso">33</b><span>lớp 12A10</span></div>
       <div class="stat"><small id="lblTBB">TB khối B (Lần 10)</small><b id="sTBB">—</b><span>Toán + Hoá + Sinh</span></div>
@@ -209,13 +209,13 @@ pre.msg{white-space:pre-wrap;background:var(--card2);border:1.5px dashed var(--i
     </div>
     <div class="pills" id="lanRow" role="tablist" aria-label="Chọn Lần để xem thống kê"></div>
     <div class="pills" id="modeRow" aria-label="Chế độ gửi">
-      <button class="pill sel" id="modeRecent" onclick="setMode('recent')">Gửi điểm: 3 Lần gần nhất</button>
-      <button class="pill" id="modeRange812" onclick="setMode('range812')">Gửi điểm: Lần 8 – 12</button>
+      <button class="pill sel" id="modeRange812" onclick="setMode('range812')">Gửi điểm: Lần 8 – 12</button>
+      <button class="pill" id="modeRecent" onclick="setMode('recent')">Gửi điểm: 3 Lần gần nhất</button>
       <button class="pill" id="modeFull" onclick="setMode('full')">Gửi điểm: đủ các Lần/tin</button>
       <button class="pill" id="modeSingle" onclick="setMode('single')">Gửi: từng Lần riêng</button>
     </div>
     <div class="mini-stats" id="stats"></div>
-    <div class="hint" style="margin-top:8px">Thẻ mỗi em hiện bảng các Lần đang gửi + biểu đồ cột Tổng B. <b>Đợt mới (mặc định)</b>: 1 tin chỉ gồm <b>3 Lần gần nhất (tự cập nhật khi có Lần mới)</b>. <b>Lần 8 – 12</b>: 1 tin gồm 5 lần từ đợt 8 đến đợt 12. <b>Đủ tất cả Lần</b>: 1 tin gồm toàn bộ các Lần. <b>Từng Lần riêng</b>: chỉ gửi Lần đang chọn ở trên. Ngoài ra mỗi thẻ có nút <b>gửi nhanh từng Lần trong đợt</b> để copy ngay 1 Lần. Văn chỉ kiểm tra ở một số lần; ô trống là lần đó không thi. <span id="phoneNote"></span></div>
+    <div class="hint" style="margin-top:8px">Thẻ mỗi em hiện bảng các Lần đang gửi + biểu đồ cột Tổng B. <b>Lần 8 – 12 (mặc định đợt này)</b>: 1 tin gồm 5 lần từ đợt 8 đến đợt 12. <b>3 Lần gần nhất</b>: 1 tin chỉ gồm 3 Lần gần nhất (tự cập nhật khi có Lần mới). <b>Đủ tất cả Lần</b>: 1 tin gồm toàn bộ các Lần. <b>Từng Lần riêng</b>: chỉ gửi Lần đang chọn ở trên. Ngoài ra mỗi thẻ có nút <b>gửi nhanh từng Lần trong đợt</b> để copy ngay 1 Lần. Văn chỉ kiểm tra ở một số lần; ô trống là lần đó không thi. <span id="phoneNote"></span></div>
   </div>
 
   <div class="sec-head"><h2>Danh sách học sinh</h2><span class="count" id="dem">33 em</span></div>
@@ -259,7 +259,7 @@ pre.msg{white-space:pre-wrap;background:var(--card2);border:1.5px dashed var(--i
     gate.style.display="none";
     document.body.classList.remove("locked");
     var s=document.createElement("script");
-    s.src="./app.js?v=20261215lan12";
+    s.src="./app.js?v=20261215lan812b";
     document.body.appendChild(s);
   }
   function decrypt(pass){

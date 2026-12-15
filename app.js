@@ -1,5 +1,5 @@
 /* Dashboard 12A10 - tach tu index.html, nap sau khi mo khoa du lieu */
-let lastMsg="", SEND_MODE="recent";
+let lastMsg="", SEND_MODE="range812";
 const LANS=Object.keys(DATA).filter(k=>k.startsWith("Lần "));
 /* Mặc định = đợt mới nhất, tự đổi khi có Lần mới (không hard-code) */
 let LAN=LANS.length?LANS[LANS.length-1]:"";
@@ -19,7 +19,7 @@ const RANGE812=(function(){
     var mr812=document.getElementById("modeRange812");
     if(mr812&&RANGE812.length)mr812.textContent="Gửi điểm: Lần "+RANGE812[0].replace("Lần ","")+" – "+RANGE812[RANGE812.length-1].replace("Lần ","");
     const rn=document.getElementById("recentNote");
-    if(rn)rn.textContent="đợt mới nhất: "+RECENT.length+" Lần gần nhất (hiện là Lần "+RECENT[0].replace("Lần ","")+" – "+RECENT[RECENT.length-1].replace("Lần ","")+")";
+    if(rn)rn.textContent=RANGE812.length?("Lần "+RANGE812[0].replace("Lần ","")+" – "+RANGE812[RANGE812.length-1].replace("Lần ","")+" ("+RANGE812.length+" lần)"):"đợt mới nhất: "+RECENT.length+" Lần gần nhất (hiện là Lần "+RECENT[0].replace("Lần ","")+" – "+RECENT[RECENT.length-1].replace("Lần ","")+")";
   }
   const vanLans=LANS.filter(l=>(DATA[l]||[]).some(h=>h.van!=null));
   if(vanLans.length){
@@ -49,7 +49,7 @@ function modeLans(){
 function modeLabel(){
   if(SEND_MODE==="single")return LAN;
   if(SEND_MODE==="recent")return (RECENT[0]+"–"+RECENT[RECENT.length-1]).replace(/Lần /g,"L");
-  if(SEND_MODE==="range812"&&RANGE812.length)return (RANGE812[0]+"–"+RANGE812[RANGE812.length-1]).replace(/Lần /g,"L");
+  if(SEND_MODE==="range812")return RANGE812.length?(RANGE812[0]+"–"+RANGE812[RANGE812.length-1]).replace(/Lần /g,"L"):(RECENT[0]+"–"+RECENT[RECENT.length-1]).replace(/Lần /g,"L");
   return "đủ "+LANS.length+" Lần";
 }
 function buildMsg(sbd,lans,heading){
